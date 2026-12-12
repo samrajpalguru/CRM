@@ -1,0 +1,9 @@
+migration/backups/
+migration/baseline/
+ /backend/.env /backend/.env.local /frontend/.env /frontend/temp.env **/node_modules/
+/backend/.env
+/backend/.env.local
+/frontend/.env
+/frontend/temp.env
+**/node_modules/
+**/dist/
