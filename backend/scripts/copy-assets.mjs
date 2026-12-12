@@ -1,7 +1,12 @@
+
 import { cp, mkdir } from 'node:fs/promises';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const backendDir = path.resolve(import.meta.dirname, '..');
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const backendDir = path.resolve(__dirname, '..');
 const distDir = path.join(backendDir, 'dist');
 
 const assets = [
@@ -15,6 +20,7 @@ const assets = [
 for (const [from, to] of assets) {
   const source = path.join(backendDir, from);
   const target = path.join(distDir, to);
+
   try {
     await mkdir(path.dirname(target), { recursive: true });
     await cp(source, target, { recursive: true, force: true });
